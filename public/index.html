@@ -38,12 +38,16 @@
   <!-- ================= SVG-спрайт: логотип и иконки ================= -->
   <svg class="sprite" aria-hidden="true" focusable="false">
 
-    <!-- Логотип: стилизованная «Е» -->
+    <!-- Логотип: шестигранная гайка с фасками, «Е» вырезана негативным пространством -->
+    <defs>
+      <linearGradient id="g-logo" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#4b8df5"/>
+        <stop offset="1" stop-color="#1a4fb8"/>
+      </linearGradient>
+    </defs>
     <symbol id="logo" viewBox="0 0 64 56">
-      <path d="M14 4h44l-6 10H20z" fill="#1d5fd0"/>
-      <path d="M8 23h38l-6 10H8z" fill="currentColor" opacity=".55"/>
-      <path d="M2 42h44l-6 10H2z" fill="#1d5fd0"/>
-      <path d="M14 4 2 52h10L20 14z" fill="currentColor"/>
+      <path fill="url(#g-logo)" fill-rule="evenodd" d="M20 .3H44L50 3.75 62 24.54V31.46L50 52.25 44 55.7H20L14 52.25 2 31.46V24.54L14 3.75ZM22 14H42V19.5H28V25.5H39V30.5H28V36.5H42V42H22Z"/>
+      <path d="M19.5 5.6H44.5L56.9 28 44.5 50.4H19.5L7.1 28Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/>
     </symbol>
 
     <!-- Иконки интерфейса (24×24, обводка) -->

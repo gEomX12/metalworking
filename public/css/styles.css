@@ -361,8 +361,8 @@ small { font-size: 0.82rem; }
 }
 .brand__mark { color: #5e6d83; }
 [data-theme="dark"] .brand__mark { color: #a9b6c8; }
-/* Логотип в шапке: медленно «дышит», раз в несколько секунд с кончика верхней
-   полосы слетают несколько искр. Чистый CSS, без JS. */
+/* Логотип в шапке: медленно «дышит», раз в несколько секунд с верхней правой
+   фаски гайки слетают несколько искр. Чистый CSS, без JS. */
 .brand__logo { position: relative; display: inline-flex; flex: none; }
 .brand__logo .brand__mark {
   transform-origin: 50% 60%;
@@ -375,8 +375,8 @@ small { font-size: 0.82rem; }
 .brand__sparks {
   --spark-cycle: 7s;
   position: absolute;
-  left: 39px;
-  top: 6px;
+  left: 34px;
+  top: 3px;
   width: 0;
   height: 0;
   pointer-events: none;
