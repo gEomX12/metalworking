@@ -358,6 +358,62 @@ small { font-size: 0.82rem; }
 }
 .brand__mark { color: #5e6d83; }
 [data-theme="dark"] .brand__mark { color: #a9b6c8; }
+/* Логотип в шапке: медленно «дышит», раз в несколько секунд с кончика верхней
+   полосы слетают несколько искр. Чистый CSS, без JS. */
+.brand__logo { position: relative; display: inline-flex; flex: none; }
+.brand__logo .brand__mark {
+  transform-origin: 50% 60%;
+  animation: logo-float 6s ease-in-out infinite;
+}
+@keyframes logo-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(-2deg); }
+}
+.brand__sparks {
+  --spark-cycle: 7s;
+  position: absolute;
+  left: 39px;
+  top: 6px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.brand__sparks::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0, #a8c6ff 30%, rgba(110, 164, 255, 0) 70%);
+  opacity: 0;
+  animation: spark-flash var(--spark-cycle) ease-out 1.5s infinite;
+}
+.brand__sparks i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  margin: -1px;
+  border-radius: 50%;
+  background: #e3ecff;
+  box-shadow: 0 0 4px 1px rgba(110, 164, 255, 0.8);
+  opacity: 0;
+  animation: spark-fly var(--spark-cycle) cubic-bezier(.2, .6, .4, 1) 1.5s infinite;
+}
+.brand__sparks i:nth-child(1) { --dx: 11px; --dy: -7px; }
+.brand__sparks i:nth-child(2) { --dx: 14px; --dy: 2px; animation-delay: 1.55s; }
+.brand__sparks i:nth-child(3) { --dx: 6px; --dy: -11px; animation-delay: 1.6s; }
+.brand__sparks i:nth-child(4) { --dx: 9px; --dy: 8px; animation-delay: 1.52s; }
+@keyframes spark-flash {
+  0% { opacity: 0; transform: scale(.4); }
+  1.5% { opacity: .9; transform: scale(1); }
+  6%, 100% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes spark-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(1); }
+  1% { opacity: 1; }
+  9%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.3); }
+}
 .brand__text { display: grid; line-height: 1.1; }
 .brand__name {
   --brand-base: var(--band-2);
@@ -1148,6 +1204,8 @@ small { font-size: 0.82rem; }
 
 /* ---------- Уменьшение движения ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .brand__logo .brand__mark { animation: none; }
+  .brand__sparks { display: none; }
   .brand__name { animation: none; background-position: 100% 0; }
   html { scroll-behavior: auto; }
   *,
