@@ -232,7 +232,7 @@ function initServiceModal({ onQuote }) {
   const title = dialog.querySelector('.modal__title');
   const desc = dialog.querySelector('.svc-modal__desc');
   const list = dialog.querySelector('.svc-modal__list');
-  const artUse = dialog.querySelector('.svc-modal__media use');
+  const photo = dialog.querySelector('.svc-modal__media img');
   const quoteBtn = document.getElementById('svc-modal-quote');
   let current = null;
 
@@ -247,7 +247,7 @@ function initServiceModal({ onQuote }) {
       li.textContent = text;
       return li;
     }));
-    artUse.setAttribute('href', `#art-${current}`);
+    photo.src = `/img/svc-${current}.jpg`;
   };
 
   document.addEventListener('click', (e) => {
