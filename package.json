@@ -1,0 +1,14 @@
+{
+  "name": "metalworking",
+  "version": "0.1.0",
+  "description": "Сайт компании по металлообработке",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}
