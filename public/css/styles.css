@@ -359,8 +359,34 @@ small { font-size: 0.82rem; }
 .brand__mark { color: #5e6d83; }
 [data-theme="dark"] .brand__mark { color: #a9b6c8; }
 .brand__text { display: grid; line-height: 1.1; }
-.brand__name { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.01em; color: var(--band-2); }
-[data-theme="dark"] .brand__name { color: #fff; }
+.brand__name {
+  --brand-base: var(--band-2);
+  --brand-glow: #2f7bff;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--brand-base);
+}
+[data-theme="dark"] .brand__name { --brand-base: #fff; --brand-glow: #5b9dff; }
+/* Название плавно переливается в синий: по тексту проходит синяя волна */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .brand__name {
+    background-image: linear-gradient(100deg,
+      var(--brand-base) 0%, var(--brand-base) 30%,
+      var(--brand-glow) 50%,
+      var(--brand-base) 70%, var(--brand-base) 100%);
+    background-size: 250% 100%;
+    background-position: 100% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brand-shimmer 5s ease-in-out infinite;
+  }
+}
+@keyframes brand-shimmer {
+  0%, 15% { background-position: 100% 0; }
+  65%, 100% { background-position: 0 0; }
+}
 .brand__tagline {
   margin-top: 4px;
   white-space: nowrap;
@@ -1122,6 +1148,7 @@ small { font-size: 0.82rem; }
 
 /* ---------- Уменьшение движения ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .brand__name { animation: none; background-position: 100% 0; }
   html { scroll-behavior: auto; }
   *,
   *::before,
