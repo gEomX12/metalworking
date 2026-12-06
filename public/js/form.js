@@ -300,7 +300,7 @@ function resetForm() {
 /* ------------------------------ Открытие ------------------------------ */
 export function openQuote(service, { pickFiles = false } = {}) {
   if (!form.hidden && !dialog.open) setStatus(null);
-  if (service !== undefined) form.elements.service.value = service || '';
+  form.elements.service.value = service || '';
   if (!dialog.open) {
     play('open');
     openModal(dialog, { focus: form.hidden ? success : form.elements.name });

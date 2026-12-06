@@ -397,20 +397,18 @@
 
     <!-- ================================ ПРОИЗВОДСТВО ================================ -->
     <section class="section section--alt production" id="production">
-      <div class="container production__inner">
-        <!-- ФОТО: public/img/workshop.jpg — лучше заменить общим планом своего цеха, ~1200×900. -->
-        <div class="production__media ph reveal" aria-hidden="true"><img class="ph__img" src="/img/workshop.jpg" alt="" loading="lazy" decoding="async"></div>
-        <div class="reveal">
+      <div class="container">
+        <div class="section-head reveal">
           <h2 class="section-title" data-i18n="prod.title">Производство</h2>
           <p class="section-lead" data-i18n="prod.lead">Собственный цех в Павлодаре: участки токарной, фрезерной, шлифовальной и электроэрозионной обработки.</p>
-          <!-- Уточните состав оборудования и добавьте модели станков / рабочие диапазоны -->
-          <ul class="equip">
-            <li><b data-i18n="prod.g1.t">Токарный участок</b><span data-i18n="prod.g1.d">Универсальные и токарно-винторезные станки, токарные станки с ЧПУ</span></li>
-            <li><b data-i18n="prod.g2.t">Фрезерный участок</b><span data-i18n="prod.g2.d">Вертикально- и горизонтально-фрезерные станки, зубофрезерная обработка</span></li>
-            <li><b data-i18n="prod.g3.t">Шлифовальный участок</b><span data-i18n="prod.g3.d">Круглошлифовальные и плоскошлифовальные станки</span></li>
-            <li><b data-i18n="prod.g4.t">Электроэрозия</b><span data-i18n="prod.g4.d">Проволочно-вырезные и копировально-прошивочные станки</span></li>
-          </ul>
         </div>
+        <!-- Уточните состав оборудования и добавьте модели станков / рабочие диапазоны -->
+        <ol class="equip reveal-group">
+          <li class="reveal"><span class="equip__num" aria-hidden="true">01</span><b data-i18n="prod.g1.t">Токарный участок</b><span class="equip__desc" data-i18n="prod.g1.d">Универсальные и токарно-винторезные станки, токарные станки с ЧПУ</span></li>
+          <li class="reveal"><span class="equip__num" aria-hidden="true">02</span><b data-i18n="prod.g2.t">Фрезерный участок</b><span class="equip__desc" data-i18n="prod.g2.d">Вертикально- и горизонтально-фрезерные станки, зубофрезерная обработка</span></li>
+          <li class="reveal"><span class="equip__num" aria-hidden="true">03</span><b data-i18n="prod.g3.t">Шлифовальный участок</b><span class="equip__desc" data-i18n="prod.g3.d">Круглошлифовальные и плоскошлифовальные станки</span></li>
+          <li class="reveal"><span class="equip__num" aria-hidden="true">04</span><b data-i18n="prod.g4.t">Электроэрозия</b><span class="equip__desc" data-i18n="prod.g4.d">Проволочно-вырезные и копировально-прошивочные станки</span></li>
+        </ol>
       </div>
     </section>
 
@@ -579,17 +577,8 @@
             <input id="q-email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="name@company.kz">
             <p class="field__error" id="q-email-err"></p>
           </div>
-          <div class="field field--wide">
-            <label for="q-service" data-i18n="form.service">Вид обработки</label>
-            <select id="q-service" name="service">
-              <option value="" data-i18n="form.serviceAny">Не знаю / несколько видов</option>
-              <option value="turning" data-i18n="svc.turning.title">Токарная обработка</option>
-              <option value="milling" data-i18n="svc.milling.title">Фрезерная обработка</option>
-              <option value="grinding" data-i18n="svc.grinding.title">Шлифовальная обработка</option>
-              <option value="edm" data-i18n="svc.edm.title">Электроэрозионная обработка</option>
-              <option value="parts" data-i18n="svc.parts.title">Изготовление деталей и узлов</option>
-            </select>
-          </div>
+          <!-- Услуга, из карточки которой открыли форму (пусто — общая заявка) -->
+          <input type="hidden" name="service" value="">
           <div class="field field--wide">
             <label for="q-message" data-i18n="form.comment">Комментарий</label>
             <textarea id="q-message" name="message" rows="3" maxlength="3000" data-i18n-attr="placeholder:form.commentPh" placeholder="Материал, количество, желаемый срок…"></textarea>
