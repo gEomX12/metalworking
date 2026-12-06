@@ -1,7 +1,7 @@
 {
   "name": "metalworking",
   "version": "0.1.0",
-  "description": "Сайт компании по металлообработке",
+  "description": "Корпоративный сайт ТОО «ЭлекСиС» — механическая обработка металла, Павлодар",
   "private": true,
   "type": "module",
   "engines": {

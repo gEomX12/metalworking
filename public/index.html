@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ЭлекСиС — механическая обработка металла в Павлодаре</title>
+  <meta name="description" content="Токарная, фрезерная, шлифовальная и электроэрозионная обработка. Детали и запчасти по чертежам для энергетики, машиностроения, горной добычи и нефтегаза. Павлодар, Казахстан.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+
+  <!--
+    Ранняя инициализация темы и языка — до загрузки CSS,
+    чтобы не было «вспышки» светлой темы при выбранной тёмной.
+  -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        d.setAttribute('data-theme', theme);
+        var lang = localStorage.getItem('lang');
+        if (lang === 'kk' || lang === 'en') {
+          d.lang = lang;
+          d.classList.add('i18n-pending'); // скрываем текст, пока не подставим перевод
+        }
+      } catch (e) { /* localStorage недоступен — работаем по умолчанию */ }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <!-- ================= SVG-спрайт: логотип и иконки ================= -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+
+    <!-- Логотип: «Е» из металлических лент — синий и сталь, с фасками -->
+    <defs>
+      <linearGradient id="g-logo-blue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3a7be0"/>
+        <stop offset=".45" stop-color="#15409c"/>
+        <stop offset=".7" stop-color="#2a63c4"/>
+        <stop offset="1" stop-color="#0c2766"/>
+      </linearGradient>
+      <linearGradient id="g-logo-steel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f4f6f9"/>
+        <stop offset=".4" stop-color="#aab2bd"/>
+        <stop offset=".65" stop-color="#e3e7ec"/>
+        <stop offset="1" stop-color="#6f7a89"/>
+      </linearGradient>
+    </defs>
+    <symbol id="logo" viewBox="0 0 64 56">
+      <path fill="url(#g-logo-blue)" d="M18 1H33L6 28H2V17Z"/>
+      <path fill="url(#g-logo-steel)" d="M2 28.6H6.6L33 55H18L2 39Z"/>
+      <path fill="url(#g-logo-steel)" d="M34.4 1H62L55.4 12H23.4Z"/>
+      <path fill="url(#g-logo-blue)" d="M15.5 22.5H56L49.5 33.5H15.5L10 28Z"/>
+      <path fill="url(#g-logo-blue)" d="M23.4 44H62L55.4 55H34.4Z"/>
+    </symbol>
+
+    <!-- Иконки интерфейса (24×24, обводка) -->
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="M12 12 19.5 4.5M16.5 4.5h3v3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.6" stroke-width="3" pathLength="16" stroke-dasharray="1 1"/><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2.2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5.3"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24"><path d="M3 21V11l5 3v-3l5 3v-3l5 3V4h3v17z"/><path d="M2 21h20M7 17h2M12 17h2M17 17h2"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="m2 11 4-4 4 2 3-2h4l5 4"/><path d="m6 13 4.3 4.3a1.4 1.4 0 0 0 2 0L18 12"/><path d="m9 12 3 3M12 10l3 3M2 11l3 3M22 11l-3 2"/></symbol>
+    <symbol id="i-pickaxe" viewBox="0 0 24 24"><path d="M4 20 14.5 9.5"/><path d="M6.5 4.6a14 14 0 0 1 12.9 12.9"/><path d="m11.5 6.5 6 6"/></symbol>
+    <symbol id="i-derrick" viewBox="0 0 24 24"><path d="m8 21 4-17 4 17M9.6 14h4.8M10.6 9.5h2.8M4 21h16M12 4V2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4l-4.4 1.6 1.6-4.3a8.5 8.5 0 1 1 15.4-4.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10"/></symbol>
+    <symbol id="i-caliper" viewBox="0 0 24 24"><path d="M4 3h4v18H4zM8 6h13v3H8M13 9v5M17 9v8"/><path d="M8 13h2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.4-4.4M8.5 11h5M11 8.5v5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8.5 15l2 2 4-4"/></symbol>
+    <!-- Иконки продукции -->
+    <symbol id="p-shaft" viewBox="0 0 24 24"><path d="M2 10.5h3v3H2zM5 8.5h5v7H5zM10 9.5h9v5h-9zM19 11h3v2h-3z"/></symbol>
+    <symbol id="p-bush" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol>
+    <symbol id="p-flange" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><circle cx="12" cy="5.8" r="1"/><circle cx="12" cy="18.2" r="1"/><circle cx="5.8" cy="12" r="1"/><circle cx="18.2" cy="12" r="1"/></symbol>
+    <symbol id="p-sprocket" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" stroke-width="3" pathLength="24" stroke-dasharray="1 1"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="p-housing" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="1.5"/><circle cx="12" cy="12" r="3.3"/><path d="M3.5 9h3M17.5 9h3M3.5 15h3M17.5 15h3"/></symbol>
+    <symbol id="p-bolt" viewBox="0 0 24 24"><path d="M8 3h8l2 3-2 3H8L6 6z"/><path d="M10 9v12h4V9M10 13h4M10 17h4"/></symbol>
+    <symbol id="p-pump" viewBox="0 0 24 24"><circle cx="10" cy="13" r="6.5"/><circle cx="10" cy="13" r="2"/><path d="M16.5 13H21M10 6.5V3h4.5"/></symbol>
+
+    <!--
+      Иллюстрации-заглушки вместо фотографий.
+      Когда появятся реальные фото — см. комментарии у блоков .ph в разметке.
+    -->
+
+
+
+
+
+
+
+  </svg>
+
+  <!-- Якорь «Наверх»: самое начало страницы (шапка липкая, поэтому якорь не на ней) -->
+  <div id="top" class="top-anchor"></div>
+  <a class="skip-link" href="#main" data-i18n="skip">Перейти к содержимому</a>
+
+  <!-- ================================ ШАПКА ================================ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="#top">
+        <span class="brand__logo" aria-hidden="true">
+          <svg class="brand__mark" width="44" height="38"><use href="#logo"/></svg>
+          <span class="brand__sparks"><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name" data-i18n="brand.name">ЭлекСиС</span>
+          <span class="brand__tagline" data-i18n="brand.tagline">Механическая обработка металла</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" data-i18n-attr="aria-label:nav.label" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#about" data-i18n="nav.about">О компании</a></li>
+          <li class="nav__item--dropdown">
+            <button class="nav__link nav__drop-btn" type="button" aria-expanded="false" aria-controls="services-menu">
+              <span data-i18n="nav.services">Услуги</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <ul class="dropdown" id="services-menu">
+              <li><button type="button" data-service="turning" data-i18n="svc.turning.title">Токарная обработка</button></li>
+              <li><button type="button" data-service="milling" data-i18n="svc.milling.title">Фрезерная обработка</button></li>
+              <li><button type="button" data-service="grinding" data-i18n="svc.grinding.title">Шлифовальная обработка</button></li>
+              <li><button type="button" data-service="edm" data-i18n="svc.edm.title">Электроэрозионная обработка</button></li>
+              <li><button type="button" data-service="parts" data-i18n="svc.parts.title">Изготовление деталей и узлов</button></li>
+              <li><a href="#services" data-i18n="nav.allServices">Все услуги</a></li>
+            </ul>
+          </li>
+          <li><a class="nav__link" href="#production" data-i18n="nav.production">Производство</a></li>
+          <li><a class="nav__link" href="#products" data-i18n="nav.products">Продукция</a></li>
+          <li><a class="nav__link" href="#quality" data-i18n="nav.quality">Контроль качества</a></li>
+          <li><a class="nav__link" href="#contacts" data-i18n="nav.contacts">Контакты</a></li>
+        </ul>
+
+        <!-- Дублируются в мобильном меню -->
+        <div class="nav__mobile-extra">
+          <div class="lang-switch" role="group" data-i18n-attr="aria-label:ctl.lang" aria-label="Язык сайта">
+            <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+            <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+            <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+          <a class="phone-link" href="tel:+77779355252">
+            <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>+7 (777) 935-52-52
+          </a>
+          <button class="btn btn--primary" type="button" data-open-quote data-i18n="header.cta">Запросить КП</button>
+        </div>
+      </nav>
+
+      <!-- Верхняя строка шапки: язык, тема, звук -->
+      <div class="header__utils">
+        <div class="lang-switch lang-switch--header" role="group" data-i18n-attr="aria-label:ctl.lang" aria-label="Язык сайта">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Включить тёмную тему">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn" type="button" id="sound-toggle" aria-pressed="true" aria-label="Звук включён — выключить">
+          <svg class="icon icon--sound-on" aria-hidden="true"><use href="#i-sound-on"/></svg>
+          <svg class="icon icon--sound-off" aria-hidden="true"><use href="#i-sound-off"/></svg>
+        </button>
+      </div>
+
+      <div class="header__actions">
+        <a class="phone-link phone-link--header" href="tel:+77779355252">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          <span>+7 (777) 935-52-52</span>
+        </a>
+        <button class="btn btn--primary btn--sm header__cta" type="button" data-open-quote data-i18n="header.cta">Запросить КП</button>
+        <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню">
+          <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== ПЕРВЫЙ ЭКРАН ============================== -->
+    <section class="hero" aria-roledescription="carousel" data-i18n-attr="aria-label:hero.carousel" aria-label="Направления работы">
+      <!-- ФОТО: public/img/hero-1..3.jpg (Unsplash, свободная лицензия). Замена — файл с тем же именем, ~1600×1100. -->
+      <div class="hero__visuals" aria-hidden="true">
+        <div class="hero__visual ph is-active" data-slide="0"><img class="ph__img" src="/img/hero-1.jpg" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="hero__visual ph" data-slide="1"><img class="ph__img" src="/img/hero-2.jpg" alt="" decoding="async"></div>
+        <div class="hero__visual ph" data-slide="2"><img class="ph__img" src="/img/hero-3.jpg" alt="" decoding="async"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Промышленное производство | Казахстан, Павлодар</p>
+
+        <div class="hero__slides">
+          <div class="hero__slide is-active" id="hero-slide-0" role="group" aria-roledescription="slide">
+            <h1 class="hero__title" data-i18n="hero.s1.title">Механическая обработка металла</h1>
+            <p class="hero__lead" data-i18n="hero.s1.lead">Изготавливаем детали, комплектующие и запасные части по чертежам и техническим требованиям заказчика.</p>
+          </div>
+          <div class="hero__slide" id="hero-slide-1" role="group" aria-roledescription="slide" aria-hidden="true">
+            <p class="hero__title" data-i18n="hero.s2.title">Запчасти для ТЭЦ, ГРЭС и ГЭС</p>
+            <p class="hero__lead" data-i18n="hero.s2.lead">Валы, втулки, шестерни и узлы для насосов, мельниц и тягодутьевых машин — по образцу или чертежу.</p>
+          </div>
+          <div class="hero__slide" id="hero-slide-2" role="group" aria-roledescription="slide" aria-hidden="true">
+            <p class="hero__title" data-i18n="hero.s3.title">От одной детали до серии</p>
+            <p class="hero__lead" data-i18n="hero.s3.lead">Берём срочные ремонтные заказы и плановые партии. Технологию, срок и цену согласуем до запуска в работу.</p>
+          </div>
+        </div>
+
+        <div class="hero__actions">
+          <button class="btn btn--primary btn--lg" type="button" data-open-quote>
+            <span data-i18n="hero.ctaPrimary">Отправить чертежи на расчёт</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </button>
+          <a class="btn btn--outline-light btn--lg" href="#services" data-i18n="hero.ctaSecondary">Наши возможности</a>
+        </div>
+
+        <ul class="hero__features">
+          <li>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-target"/></svg>
+            <span><b data-i18n="hero.f1.t">Высокая точность</b><span data-i18n="hero.f1.d">до 0,01–0,05 мм</span></span>
+          </li>
+          <li>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span><b data-i18n="hero.f2.t">Контроль качества</b><span data-i18n="hero.f2.d">на всех этапах</span></span>
+          </li>
+          <li>
+            <svg class="icon icon--lg" aria-hidden="true"><use href="#i-calendar"/></svg>
+            <span><b data-i18n="hero.f3.t">Соблюдение сроков</b><span data-i18n="hero.f3.d">фиксируем в договоре</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="hero__dots" role="group" data-i18n-attr="aria-label:hero.dots" aria-label="Выбор слайда">
+        <button type="button" class="hero__dot is-active" data-goto="0" aria-controls="hero-slide-0" aria-current="true" aria-label="Слайд 1"></button>
+        <button type="button" class="hero__dot" data-goto="1" aria-controls="hero-slide-1" aria-label="Слайд 2"></button>
+        <button type="button" class="hero__dot" data-goto="2" aria-controls="hero-slide-2" aria-label="Слайд 3"></button>
+      </div>
+    </section>
+
+    <!-- ================================ О КОМПАНИИ ================================ -->
+    <section class="section about" id="about">
+      <!-- ФОТО: public/img/about.jpg — лучше заменить снимком своей продукции, ~1200×900. -->
+      <div class="about__media ph reveal" aria-hidden="true"><img class="ph__img" src="/img/about.jpg" alt="" loading="lazy" decoding="async"></div>
+
+      <div class="about__body reveal">
+        <h2 class="section-title" data-i18n="about.title">О компании</h2>
+        <p data-i18n="about.p1">ТОО «ЭлекСиС» — производственная компания из Павлодара. Мы занимаемся механической обработкой металла и изготавливаем детали промышленного назначения.</p>
+        <p data-i18n="about.p2">Решаем производственные и инженерные задачи предприятий энергетики, машиностроения, горной добычи и нефтегаза: восстанавливаем изношенные детали, изготавливаем замену по образцу, выпускаем серийные партии.</p>
+        <div class="about__more" id="about-more" hidden>
+          <p data-i18n="about.p3">Работаем с юридическими лицами по договору. Чертежи принимаем в PDF, DWG, DXF и STEP, а если чертежа нет — снимаем размеры с образца и готовим эскиз сами.</p>
+        </div>
+        <button class="btn btn--outline" type="button" id="about-toggle" aria-expanded="false" aria-controls="about-more">
+          <span data-i18n="about.more">Подробнее о компании</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+
+      <ul class="about__adv reveal-group">
+        <li class="reveal">
+          <svg class="icon icon--xl" aria-hidden="true"><use href="#i-gear"/></svg>
+          <span><b data-i18n="about.a1.t">Современное оборудование</b><span data-i18n="about.a1.d">Станки с ЧПУ и универсальный парк</span></span>
+        </li>
+        <li class="reveal">
+          <svg class="icon icon--xl" aria-hidden="true"><use href="#i-users"/></svg>
+          <span><b data-i18n="about.a2.t">Опытная команда</b><span data-i18n="about.a2.d">Токари, фрезеровщики, технологи</span></span>
+        </li>
+        <li class="reveal">
+          <svg class="icon icon--xl" aria-hidden="true"><use href="#i-factory"/></svg>
+          <span><b data-i18n="about.a3.t">Комплексное изготовление</b><span data-i18n="about.a3.d">От заготовки до готового узла</span></span>
+        </li>
+        <li class="reveal">
+          <svg class="icon icon--xl" aria-hidden="true"><use href="#i-handshake"/></svg>
+          <span><b data-i18n="about.a4.t">Долгосрочное сотрудничество</b><span data-i18n="about.a4.d">Повторные заказы по сохранённым чертежам</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ================================== УСЛУГИ ================================== -->
+    <section class="section band services" id="services">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <h2 class="section-title" data-i18n="services.title">Наши услуги</h2>
+          <p data-i18n="services.lead">Полный цикл механической обработки деталей из стали, чугуна, цветных металлов и сплавов</p>
+        </div>
+
+        <!-- ФОТО: public/img/svc-<услуга>.jpg, ~800×600. Те же файлы показывает окно услуги. -->
+        <ul class="svc-grid reveal-group">
+          <li class="reveal">
+            <button class="svc" type="button" data-service="turning" aria-haspopup="dialog">
+              <span class="svc__media ph"><img class="ph__img" src="/img/svc-turning.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="svc__body">
+                <span class="svc__title" data-i18n="svc.turning.title">Токарная обработка</span>
+                <span class="svc__short" data-i18n="svc.turning.short">Валы, втулки, фланцы, резьбы</span>
+              </span>
+              <svg class="icon svc__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="svc" type="button" data-service="milling" aria-haspopup="dialog">
+              <span class="svc__media ph"><img class="ph__img" src="/img/svc-milling.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="svc__body">
+                <span class="svc__title" data-i18n="svc.milling.title">Фрезерная обработка</span>
+                <span class="svc__short" data-i18n="svc.milling.short">Корпуса, пазы, шлицы, зубья</span>
+              </span>
+              <svg class="icon svc__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="svc" type="button" data-service="grinding" aria-haspopup="dialog">
+              <span class="svc__media ph"><img class="ph__img" src="/img/svc-grinding.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="svc__body">
+                <span class="svc__title" data-i18n="svc.grinding.title">Шлифовальная обработка</span>
+                <span class="svc__short" data-i18n="svc.grinding.short">Точные посадочные поверхности</span>
+              </span>
+              <svg class="icon svc__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="svc" type="button" data-service="edm" aria-haspopup="dialog">
+              <span class="svc__media ph"><img class="ph__img" src="/img/svc-edm.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="svc__body">
+                <span class="svc__title" data-i18n="svc.edm.title">Электроэрозионная обработка</span>
+                <span class="svc__short" data-i18n="svc.edm.short">Сложные контуры в закалённой стали</span>
+              </span>
+              <svg class="icon svc__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </li>
+          <li class="reveal">
+            <button class="svc" type="button" data-service="parts" aria-haspopup="dialog">
+              <span class="svc__media ph"><img class="ph__img" src="/img/svc-parts.jpg" alt="" loading="lazy" decoding="async"></span>
+              <span class="svc__body">
+                <span class="svc__title" data-i18n="svc.parts.title">Изготовление деталей и узлов</span>
+                <span class="svc__short" data-i18n="svc.parts.short">От заготовки до сборки</span>
+              </span>
+              <svg class="icon svc__arrow" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================ ОТРАСЛИ ПРИМЕНЕНИЯ ============================ -->
+    <section class="section industries" id="industries">
+      <div class="container">
+        <h2 class="section-title reveal" data-i18n="ind.title">Отрасли применения</h2>
+        <ul class="ind-grid reveal-group">
+          <li class="ind reveal">
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-factory"/></svg>
+            <b data-i18n="ind.energy.t">Энергетика</b>
+            <span data-i18n="ind.energy.d">ТЭЦ, ГРЭС, ГЭС</span>
+          </li>
+          <li class="ind reveal">
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-gear"/></svg>
+            <b data-i18n="ind.machine.t">Машиностроение</b>
+            <span data-i18n="ind.machine.d">Детали и узлы оборудования</span>
+          </li>
+          <li class="ind reveal">
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-pickaxe"/></svg>
+            <b data-i18n="ind.mining.t">Горнодобывающая промышленность</b>
+            <span data-i18n="ind.mining.d">Запчасти для дробилок и конвейеров</span>
+          </li>
+          <li class="ind reveal">
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-derrick"/></svg>
+            <b data-i18n="ind.oil.t">Нефтегазовая отрасль</b>
+            <span data-i18n="ind.oil.d">Фланцы, переходники, детали насосов</span>
+          </li>
+          <li class="ind reveal">
+            <svg class="icon icon--xl" aria-hidden="true"><use href="#i-box"/></svg>
+            <b data-i18n="ind.general.t">Общая промышленность</b>
+            <span data-i18n="ind.general.d">Ремонт и модернизация оборудования</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================================ ПРОИЗВОДСТВО ================================ -->
+    <section class="section section--alt production" id="production">
+      <div class="container production__inner">
+        <!-- ФОТО: public/img/workshop.jpg — лучше заменить общим планом своего цеха, ~1200×900. -->
+        <div class="production__media ph reveal" aria-hidden="true"><img class="ph__img" src="/img/workshop.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="reveal">
+          <h2 class="section-title" data-i18n="prod.title">Производство</h2>
+          <p class="section-lead" data-i18n="prod.lead">Собственный цех в Павлодаре: участки токарной, фрезерной, шлифовальной и электроэрозионной обработки.</p>
+          <!-- Уточните состав оборудования и добавьте модели станков / рабочие диапазоны -->
+          <ul class="equip">
+            <li><b data-i18n="prod.g1.t">Токарный участок</b><span data-i18n="prod.g1.d">Универсальные и токарно-винторезные станки, токарные станки с ЧПУ</span></li>
+            <li><b data-i18n="prod.g2.t">Фрезерный участок</b><span data-i18n="prod.g2.d">Вертикально- и горизонтально-фрезерные станки, зубофрезерная обработка</span></li>
+            <li><b data-i18n="prod.g3.t">Шлифовальный участок</b><span data-i18n="prod.g3.d">Круглошлифовальные и плоскошлифовальные станки</span></li>
+            <li><b data-i18n="prod.g4.t">Электроэрозия</b><span data-i18n="prod.g4.d">Проволочно-вырезные и копировально-прошивочные станки</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================= ПРОДУКЦИЯ ================================= -->
+    <section class="section products" id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="products.title">Продукция</h2>
+          <p class="section-lead" data-i18n="products.lead">Детали, которые мы делаем чаще всего. Если вашей нет в списке — пришлите чертёж или фото образца.</p>
+        </div>
+        <ul class="prod-grid reveal-group">
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#p-shaft"/></svg><span data-i18n="products.i1">Валы и оси</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-gear"/></svg><span data-i18n="products.i2">Шестерни и зубчатые колёса</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#p-bush"/></svg><span data-i18n="products.i3">Втулки и вкладыши</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#p-flange"/></svg><span data-i18n="products.i4">Фланцы и переходники</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#p-sprocket"/></svg><span data-i18n="products.i5">Звёздочки и шкивы</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#p-housing"/></svg><span data-i18n="products.i6">Корпусные детали</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#p-bolt"/></svg><span data-i18n="products.i7">Нестандартный крепёж</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#p-pump"/></svg><span data-i18n="products.i8">Детали насосов и арматуры</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================= КОНТРОЛЬ КАЧЕСТВА ============================= -->
+    <section class="section section--alt quality" id="quality">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="quality.title">Контроль качества</h2>
+          <p class="section-lead" data-i18n="quality.lead">Деталь уходит заказчику только после проверки размеров и соответствия чертежу.</p>
+        </div>
+        <ol class="q-steps reveal-group">
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-box"/></svg><b data-i18n="quality.q1.t">Входной контроль</b><span data-i18n="quality.q1.d">Проверяем марку и сертификаты материала заготовки.</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-search"/></svg><b data-i18n="quality.q2.t">Операционный контроль</b><span data-i18n="quality.q2.d">Замеры после каждой операции — ошибка не уходит дальше станка.</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-caliper"/></svg><b data-i18n="quality.q3.t">Приёмочный контроль</b><span data-i18n="quality.q3.d">Размеры, допуски и шероховатость проверяем мерительным инструментом.</span></li>
+          <li class="reveal"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-doc"/></svg><b data-i18n="quality.q4.t">Документы</b><span data-i18n="quality.q4.d">По запросу прикладываем паспорт изделия и протокол замеров.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================ РАССЧИТАЕМ ВАШ ЗАКАЗ ============================ -->
+    <section class="cta" id="quote">
+      <!-- ФОТО: public/img/cta.jpg — фон блока, ~1600×900. -->
+      <div class="cta__bg ph" aria-hidden="true"><img class="ph__img" src="/img/cta.jpg" alt="" loading="lazy" decoding="async"></div>
+      <div class="container cta__inner reveal">
+        <h2 class="section-title section-title--light" data-i18n="cta.title">Рассчитаем ваш заказ</h2>
+        <p class="cta__text" data-i18n="cta.text">Пришлите чертежи, техническое задание или фото детали — подготовим коммерческое предложение с ценой и сроком изготовления.</p>
+        <div class="cta__row">
+          <div class="dropzone dropzone--cta" data-dropzone="cta">
+            <button class="btn btn--outline-light btn--lg" type="button" data-open-quote="files">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>
+              <span data-i18n="cta.attach">Прикрепить файлы (чертежи)</span>
+            </button>
+            <span class="dropzone__hint" data-i18n="cta.drop">или перетащите файлы сюда</span>
+          </div>
+          <p class="cta__email">
+            <span data-i18n="cta.orEmail">или отправьте на e-mail:</span>
+            <a href="mailto:eleksis10.2013@gmail.com">eleksis10.2013@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================== КОНТАКТЫ ================================== -->
+    <section class="section contacts" id="contacts">
+      <div class="container contacts__inner">
+        <div class="reveal">
+          <h2 class="section-title" data-i18n="contacts.title">Контакты</h2>
+          <ul class="contact-list">
+            <li>
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-phone"/></svg>
+              <span><small data-i18n="contacts.phone">Телефон</small><a href="tel:+77779355252">+7 (777) 935-52-52</a></span>
+            </li>
+            <li>
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-mail"/></svg>
+              <span><small>E-mail</small><a href="mailto:eleksis10.2013@gmail.com">eleksis10.2013@gmail.com</a></span>
+            </li>
+            <li>
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-pin"/></svg>
+              <!-- Укажите точный адрес цеха -->
+              <span><small data-i18n="contacts.address">Адрес</small><span data-i18n="contacts.addressVal">Казахстан, г. Павлодар</span></span>
+            </li>
+            <li>
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-clock"/></svg>
+              <!-- Проверьте режим работы -->
+              <span><small data-i18n="contacts.hours">Режим работы</small><span data-i18n="contacts.hoursVal">Пн–Пт, 9:00–18:00</span></span>
+            </li>
+          </ul>
+          <div class="contacts__actions">
+            <button class="btn btn--primary" type="button" data-open-quote data-i18n="header.cta">Запросить КП</button>
+            <a class="btn btn--outline" href="https://wa.me/77779355252" target="_blank" rel="noopener">
+              <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>
+              <span data-i18n="contacts.whatsapp">Написать в WhatsApp</span>
+            </a>
+          </div>
+        </div>
+        <!--
+          КАРТА: замените блок на iframe карты 2ГИС / Яндекс / Google с точкой цеха.
+          Пример: <iframe class="map" src="https://..." loading="lazy" title="Карта"></iframe>
+        -->
+        <div class="map ph reveal" aria-hidden="true">
+          <svg class="map__pin icon" aria-hidden="true"><use href="#i-pin"/></svg>
+          <span data-i18n="contacts.map">Павлодар</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="brand brand--footer">
+        <svg class="brand__mark" width="34" height="30" aria-hidden="true"><use href="#logo"/></svg>
+        <span data-i18n="footer.copy">© ТОО «ЭлекСиС». Механическая обработка металла, Павлодар.</span>
+      </span>
+      <a href="#top" data-i18n="footer.top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============================ МОДАЛКА: УСЛУГА ============================ -->
+  <dialog class="modal modal--service" id="service-modal" aria-labelledby="svc-modal-title">
+    <div class="modal__panel">
+      <button class="icon-btn modal__close" type="button" data-close data-i18n-attr="aria-label:modal.close" aria-label="Закрыть">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="svc-modal__media ph"><img class="ph__img" src="/img/svc-turning.jpg" alt="" decoding="async"></div>
+      <div class="modal__body">
+        <h2 class="modal__title" id="svc-modal-title"></h2>
+        <p class="svc-modal__desc"></p>
+        <h3 class="svc-modal__subtitle" data-i18n="svcModal.what">Что делаем</h3>
+        <ul class="checklist svc-modal__list"></ul>
+        <button class="btn btn--primary btn--lg" type="button" id="svc-modal-quote">
+          <span data-i18n="svcModal.quote">Рассчитать эту услугу</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ============================ МОДАЛКА: ЗАЯВКА ============================ -->
+  <dialog class="modal modal--quote" id="quote-modal" aria-labelledby="quote-title">
+    <div class="modal__panel">
+      <button class="icon-btn modal__close" type="button" data-close data-i18n-attr="aria-label:modal.close" aria-label="Закрыть">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+
+      <form class="quote-form modal__body" id="quote-form" novalidate>
+        <h2 class="modal__title" id="quote-title" data-i18n="form.title">Запрос коммерческого предложения</h2>
+        <p class="modal__subtitle" data-i18n="form.subtitle">Ответим в течение рабочего дня. Поля со звёздочкой обязательны.</p>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="q-name"><span data-i18n="form.name">Имя</span> *</label>
+            <input id="q-name" name="name" type="text" autocomplete="name" required maxlength="100">
+            <p class="field__error" id="q-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="q-company" data-i18n="form.company">Компания</label>
+            <input id="q-company" name="company" type="text" autocomplete="organization" maxlength="150">
+          </div>
+          <div class="field">
+            <label for="q-phone"><span data-i18n="form.phone">Телефон</span> *</label>
+            <input id="q-phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="+7 ___ ___-__-__">
+            <p class="field__error" id="q-phone-err"></p>
+          </div>
+          <div class="field">
+            <label for="q-email">E-mail</label>
+            <input id="q-email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="name@company.kz">
+            <p class="field__error" id="q-email-err"></p>
+          </div>
+          <div class="field field--wide">
+            <label for="q-service" data-i18n="form.service">Вид обработки</label>
+            <select id="q-service" name="service">
+              <option value="" data-i18n="form.serviceAny">Не знаю / несколько видов</option>
+              <option value="turning" data-i18n="svc.turning.title">Токарная обработка</option>
+              <option value="milling" data-i18n="svc.milling.title">Фрезерная обработка</option>
+              <option value="grinding" data-i18n="svc.grinding.title">Шлифовальная обработка</option>
+              <option value="edm" data-i18n="svc.edm.title">Электроэрозионная обработка</option>
+              <option value="parts" data-i18n="svc.parts.title">Изготовление деталей и узлов</option>
+            </select>
+          </div>
+          <div class="field field--wide">
+            <label for="q-message" data-i18n="form.comment">Комментарий</label>
+            <textarea id="q-message" name="message" rows="3" maxlength="3000" data-i18n-attr="placeholder:form.commentPh" placeholder="Материал, количество, желаемый срок…"></textarea>
+          </div>
+
+          <div class="field field--wide">
+            <span class="field__label" id="q-files-label" data-i18n="form.files">Чертежи и файлы</span>
+            <div class="dropzone dropzone--form" data-dropzone="form">
+              <svg class="icon icon--lg" aria-hidden="true"><use href="#i-upload"/></svg>
+              <p>
+                <span data-i18n="form.filesDrop">Перетащите файлы сюда или</span>
+                <button class="link-btn" type="button" id="q-files-btn" aria-describedby="q-files-hint" data-i18n="form.filesBtn">выберите на компьютере</button>
+              </p>
+              <p class="dropzone__hint" id="q-files-hint" data-i18n="form.filesHint">PDF, DWG, DXF, STEP, IGES, JPG, PNG, ZIP — до 10 файлов, до 20 МБ каждый</p>
+              <input class="visually-hidden" type="file" id="q-files" multiple tabindex="-1" aria-labelledby="q-files-label"
+                accept=".pdf,.dwg,.dxf,.step,.stp,.igs,.iges,.sldprt,.x_t,.jpg,.jpeg,.png,.webp,.heic,.doc,.docx,.xls,.xlsx,.txt,.zip,.rar,.7z">
+            </div>
+            <ul class="file-list" id="q-file-list" aria-live="polite"></ul>
+            <p class="file-total" id="q-file-total"></p>
+            <p class="field__error" id="q-files-err" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- Honeypot: поле скрыто от людей, его заполняют только боты -->
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label class="consent">
+          <input type="checkbox" name="consent" id="q-consent" required>
+          <span data-i18n="form.consent">Согласен на обработку персональных данных</span>
+        </label>
+        <p class="field__error" id="q-consent-err"></p>
+
+        <div class="quote-form__footer">
+          <button class="btn btn--primary btn--lg quote-form__submit" type="submit">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="quote-form__submit-text" data-i18n="form.submit">Отправить заявку</span>
+          </button>
+          <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+          <p class="form-status" id="q-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <div class="quote-success modal__body" id="quote-success" hidden tabindex="-1">
+        <div class="quote-success__icon"><svg class="icon icon--xl" aria-hidden="true"><use href="#i-check"/></svg></div>
+        <h2 class="modal__title" data-i18n="form.successTitle">Заявка отправлена</h2>
+        <p id="quote-success-text"></p>
+        <div class="quote-success__actions">
+          <button class="btn btn--primary" type="button" data-close data-i18n="modal.close">Закрыть</button>
+          <button class="btn btn--outline" type="button" id="quote-again" data-i18n="form.again">Отправить ещё одну</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Для отправки заявки через сайт включите JavaScript или напишите на eleksis10.2013@gmail.com</p>
+  </noscript>
+</body>
+</html>
