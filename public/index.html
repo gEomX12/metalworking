@@ -38,16 +38,27 @@
   <!-- ================= SVG-спрайт: логотип и иконки ================= -->
   <svg class="sprite" aria-hidden="true" focusable="false">
 
-    <!-- Логотип: шестигранная гайка с фасками, «Е» вырезана негативным пространством -->
+    <!-- Логотип: «Е» из металлических лент — синий и сталь, с фасками -->
     <defs>
-      <linearGradient id="g-logo" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#4b8df5"/>
-        <stop offset="1" stop-color="#1a4fb8"/>
+      <linearGradient id="g-logo-blue" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#3a7be0"/>
+        <stop offset=".45" stop-color="#15409c"/>
+        <stop offset=".7" stop-color="#2a63c4"/>
+        <stop offset="1" stop-color="#0c2766"/>
+      </linearGradient>
+      <linearGradient id="g-logo-steel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f4f6f9"/>
+        <stop offset=".4" stop-color="#aab2bd"/>
+        <stop offset=".65" stop-color="#e3e7ec"/>
+        <stop offset="1" stop-color="#6f7a89"/>
       </linearGradient>
     </defs>
     <symbol id="logo" viewBox="0 0 64 56">
-      <path fill="url(#g-logo)" fill-rule="evenodd" d="M20 .3H44L50 3.75 62 24.54V31.46L50 52.25 44 55.7H20L14 52.25 2 31.46V24.54L14 3.75ZM22 14H42V19.5H28V25.5H39V30.5H28V36.5H42V42H22Z"/>
-      <path d="M19.5 5.6H44.5L56.9 28 44.5 50.4H19.5L7.1 28Z" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/>
+      <path fill="url(#g-logo-blue)" d="M18 1H33L6 28H2V17Z"/>
+      <path fill="url(#g-logo-steel)" d="M2 28.6H6.6L33 55H18L2 39Z"/>
+      <path fill="url(#g-logo-steel)" d="M34.4 1H62L55.4 12H23.4Z"/>
+      <path fill="url(#g-logo-blue)" d="M15.5 22.5H56L49.5 33.5H15.5L10 28Z"/>
+      <path fill="url(#g-logo-blue)" d="M23.4 44H62L55.4 55H34.4Z"/>
     </symbol>
 
     <!-- Иконки интерфейса (24×24, обводка) -->
